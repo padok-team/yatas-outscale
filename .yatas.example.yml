@@ -1,0 +1,17 @@
+plugins:
+  - name: "outscale"
+    enabled: true
+    source: "github.com/padok-team/yatas-outscale"
+    version: "local"
+    description: "Check for Outscale good practices"
+
+pluginsConfiguration:
+  - pluginName: "outscale"
+    # Each entry under `accounts` is one Outscale account + region to audit.
+    # API keys are never written here: the entries name the environment
+    # variables holding them (default OSC_ACCESS_KEY / OSC_SECRET_KEY).
+    accounts:
+      - name: "prod"
+        region: "eu-west-2" # or cloudgouv-eu-west-1, us-east-2, ... (default eu-west-2)
+        access_key_env: "OSC_PROD_ACCESS_KEY"
+        secret_key_env: "OSC_PROD_SECRET_KEY"
