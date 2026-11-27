@@ -8,7 +8,12 @@ import (
 	"github.com/hashicorp/go-hclog"
 	"github.com/hashicorp/go-plugin"
 
+	"github.com/padok-team/yatas-outscale/checks/audit"
 	"github.com/padok-team/yatas-outscale/checks/bsu"
+	"github.com/padok-team/yatas-outscale/checks/lbu"
+	"github.com/padok-team/yatas-outscale/checks/net"
+	"github.com/padok-team/yatas-outscale/checks/region"
+	"github.com/padok-team/yatas-outscale/checks/sg"
 	"github.com/padok-team/yatas-outscale/internal"
 	"github.com/padok-team/yatas-outscale/logger"
 	"github.com/padok-team/yatas/plugins/commons"
@@ -92,6 +97,11 @@ func initTest(s internal.Session, c *commons.Config, target internal.Target) com
 	queue := make(chan []commons.Check, 100)
 
 	go commons.CheckMacroTest(&wg, c, bsu.RunChecks)(&wg, s, c, queue)
+	go commons.CheckMacroTest(&wg, c, net.RunChecks)(&wg, s, c, queue)
+	go commons.CheckMacroTest(&wg, c, sg.RunChecks)(&wg, s, c, queue)
+	go commons.CheckMacroTest(&wg, c, lbu.RunChecks)(&wg, s, c, queue)
+	go commons.CheckMacroTest(&wg, c, audit.RunChecks)(&wg, s, c, queue)
+	go commons.CheckMacroTest(&wg, c, region.RunChecks)(&wg, s, c, queue)
 
 	go func() {
 		for t := range queue {

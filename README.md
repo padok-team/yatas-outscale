@@ -31,13 +31,30 @@ The account's regions include `eu-west-2` (Paris), `cloudgouv-eu-west-1` (SecNum
 
 ## Checks
 
-| ID | Check | HDS | Mirrors (yatas-aws) |
-| --- | --- | --- | --- |
-| `OUTSCALE_BSU_001` | Every BSU volume has a completed snapshot < 24h | yes | EC2's snapshots are younger than a day old |
+| ID | Check | HDS | YAMAS control | Mirrors (yatas-aws) |
+| --- | --- | --- | --- | --- |
+| `OUTSCALE_BSU_001` | Every BSU volume has a completed snapshot < 24h | yes | DATA_020 (partial) | EC2's snapshots are younger than a day old |
+| `OUTSCALE_NET_001` | The account has a single Net | no (rough proxy, not HDS) | SEC_009 (proxy) | VPC can't be in the same account |
+| `OUTSCALE_NET_002` | Every Net has a public and a private subnet (public = route to an Internet Service) | yes | NET_002 | VPCs have private and public subnets |
+| `OUTSCALE_NET_003` | Every Net has at least 2 subnets | yes | NET_001 | VPC have at least 2 subnets |
+| `OUTSCALE_NET_004` | Subnets of a Net span at least 2 Subregions | yes | NET_001 | VPC's Subnets are in different zones |
+| `OUTSCALE_SG_001` | No Security Group accepts 0.0.0.0/0 except on 80/443 (ICMP ignored) | yes | NET_005, NET_004 | RDS have properly restricted security groups |
+| `OUTSCALE_LBU_001` | Internet-facing load balancers only have HTTPS / SSL listeners | yes | DATA_017 | Cloudfronts only allow HTTPS or redirect to HTTPS |
+| `OUTSCALE_AUDIT_001` | API logs (ApiLog) have entries from the last 7 days | yes | DATA_009 (substitute) | AWS Config is enabled in the account |
+| `OUTSCALE_REGION_001` | The audited region is `eu-west-2` or `cloudgouv-eu-west-1` | yes | DATA_001 | n/a |
 
 ## Coverage
 
 Outscale is IaaS-first: it has no managed database, GuardDuty, Config or KMS equivalent, so several yatas-aws HDS checks cannot exist on this provider. Gaps are recorded here as they are confirmed, rather than silently skipped.
+
+Known gaps against the YAMAS V3.0.0 landing-zone controls (no OAPI equivalent, not faked):
+
+- **A&C_012 (MFA) and A&C_013 (password policy):** the EIM `User` model has no MFA attribute and OAPI has no password-policy endpoint.
+- **NET_007 (egress logged):** no flow-logs API found in `osc-sdk-go` v2.36.0 (`ApiLog` only covers API calls).
+- **AUD_001 (security analysis tool):** no GuardDuty-like service.
+- **`OUTSCALE_AUDIT_001`** only proves API logs exist and are readable; it cannot prove they are reviewed (DATA_009 also requires regular review).
+- **`OUTSCALE_LBU_001`** cannot see HTTP to HTTPS redirects, so a clear-text listener is reported even if the app redirects.
+- Process / documentation controls (A&C_006/007/009/015, SEC_005, SEC_011) and every Applications control are audited by interview, not by the API.
 
 ## Development
 
