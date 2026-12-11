@@ -20,5 +20,6 @@ func RunChecks(wg *sync.WaitGroup, s internal.Session, c *commons.Config, queue 
 		internal.Entry{ID: PublicAndPrivateID, Run: checkIfPublicAndPrivateSubnets(nets, subnets, tables)},
 		internal.Entry{ID: TwoSubnetsID, Run: checkIfAtLeastTwoSubnets(nets, subnets)},
 		internal.Entry{ID: SubregionsID, Run: checkIfSubnetsInDifferentSubregions(nets, subnets)},
+		internal.Entry{ID: CIDRSizeID, Run: checkIfNetCIDRLargeEnough(nets)},
 	)
 }

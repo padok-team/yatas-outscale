@@ -22,15 +22,15 @@ func assertStatus(t *testing.T, name string, run func(commons.CheckConfig), want
 }
 
 func Test_checkIfSingleNet(t *testing.T) {
-	assertStatus(t, "one", func(c commons.CheckConfig) { checkIfSingleNet(fetched(Net{"n1"}))(c, SingleNetID) }, "OK")
-	assertStatus(t, "two", func(c commons.CheckConfig) { checkIfSingleNet(fetched(Net{"n1"}, Net{"n2"}))(c, SingleNetID) }, "FAIL")
+	assertStatus(t, "one", func(c commons.CheckConfig) { checkIfSingleNet(fetched(Net{ID: "n1"}))(c, SingleNetID) }, "OK")
+	assertStatus(t, "two", func(c commons.CheckConfig) { checkIfSingleNet(fetched(Net{ID: "n1"}, Net{ID: "n2"}))(c, SingleNetID) }, "FAIL")
 	assertStatus(t, "error", func(c commons.CheckConfig) {
 		checkIfSingleNet(internal.Fetched[Net]{Err: errors.New("401")})(c, SingleNetID)
 	}, "FAIL")
 }
 
 func Test_checkIfAtLeastTwoSubnets(t *testing.T) {
-	nets := fetched(Net{"n1"})
+	nets := fetched(Net{ID: "n1"})
 	assertStatus(t, "two", func(c commons.CheckConfig) {
 		checkIfAtLeastTwoSubnets(nets, fetched(Subnet{"s1", "n1", "a"}, Subnet{"s2", "n1", "a"}))(c, TwoSubnetsID)
 	}, "OK")
@@ -43,7 +43,7 @@ func Test_checkIfAtLeastTwoSubnets(t *testing.T) {
 }
 
 func Test_checkIfSubnetsInDifferentSubregions(t *testing.T) {
-	nets := fetched(Net{"n1"})
+	nets := fetched(Net{ID: "n1"})
 	assertStatus(t, "different", func(c commons.CheckConfig) {
 		checkIfSubnetsInDifferentSubregions(nets, fetched(Subnet{"s1", "n1", "a"}, Subnet{"s2", "n1", "b"}))(c, SubregionsID)
 	}, "OK")
@@ -56,7 +56,7 @@ func Test_checkIfSubnetsInDifferentSubregions(t *testing.T) {
 }
 
 func Test_checkIfPublicAndPrivateSubnets(t *testing.T) {
-	nets := fetched(Net{"n1"})
+	nets := fetched(Net{ID: "n1"})
 	subs := fetched(Subnet{"pub", "n1", "a"}, Subnet{"priv", "n1", "b"})
 	main := RouteTable{ID: "rtb-main", NetID: "n1", Main: true, GatewayIDs: []string{"vgw-1"}}
 	pubTable := RouteTable{ID: "rtb-pub", NetID: "n1", SubnetIDs: []string{"pub"}, GatewayIDs: []string{"igw-1"}}

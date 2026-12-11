@@ -10,10 +10,15 @@ import (
 
 	"github.com/padok-team/yatas-outscale/checks/audit"
 	"github.com/padok-team/yatas-outscale/checks/bsu"
+	"github.com/padok-team/yatas-outscale/checks/cert"
+	"github.com/padok-team/yatas-outscale/checks/eim"
 	"github.com/padok-team/yatas-outscale/checks/lbu"
 	"github.com/padok-team/yatas-outscale/checks/net"
+	"github.com/padok-team/yatas-outscale/checks/oks"
+	"github.com/padok-team/yatas-outscale/checks/oos"
 	"github.com/padok-team/yatas-outscale/checks/region"
 	"github.com/padok-team/yatas-outscale/checks/sg"
+	"github.com/padok-team/yatas-outscale/checks/vm"
 	"github.com/padok-team/yatas-outscale/internal"
 	"github.com/padok-team/yatas-outscale/logger"
 	"github.com/padok-team/yatas/plugins/commons"
@@ -102,6 +107,11 @@ func initTest(s internal.Session, c *commons.Config, target internal.Target) com
 	go commons.CheckMacroTest(&wg, c, lbu.RunChecks)(&wg, s, c, queue)
 	go commons.CheckMacroTest(&wg, c, audit.RunChecks)(&wg, s, c, queue)
 	go commons.CheckMacroTest(&wg, c, region.RunChecks)(&wg, s, c, queue)
+	go commons.CheckMacroTest(&wg, c, cert.RunChecks)(&wg, s, c, queue)
+	go commons.CheckMacroTest(&wg, c, eim.RunChecks)(&wg, s, c, queue)
+	go commons.CheckMacroTest(&wg, c, oks.RunChecks)(&wg, s, c, queue)
+	go commons.CheckMacroTest(&wg, c, oos.RunChecks)(&wg, s, c, queue)
+	go commons.CheckMacroTest(&wg, c, vm.RunChecks)(&wg, s, c, queue)
 
 	go func() {
 		for t := range queue {

@@ -15,5 +15,8 @@ func RunChecks(wg *sync.WaitGroup, s internal.Session, c *commons.Config, queue 
 
 	internal.RunCategory("BSU", c, queue,
 		internal.Entry{ID: SnapshotsRecentID, Run: checkIfSnapshotsRecent(volumes, snapshots)},
+		internal.Entry{ID: SnapshotsExistID, Run: checkIfSnapshotsExist(volumes, snapshots)},
+		internal.Entry{ID: VolumesUsedID, Run: checkIfVolumesUsed(volumes)},
+		internal.Entry{ID: VolumeTypeID, Run: checkIfVolumesOnSSD(volumes)},
 	)
 }
