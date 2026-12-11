@@ -14,6 +14,7 @@ const pageSize = int32(1000)
 type Volume struct {
 	ID    string
 	State string
+	Type  string // standard (magnetic), gp2 or io1
 }
 
 // Snapshot is a BSU snapshot reduced to what the checks need.
@@ -40,7 +41,7 @@ func GetVolumes(s internal.Session) ([]Volume, error) {
 			return nil, err
 		}
 		for _, v := range resp.GetVolumes() {
-			volumes = append(volumes, Volume{ID: v.GetVolumeId(), State: v.GetState()})
+			volumes = append(volumes, Volume{ID: v.GetVolumeId(), State: v.GetState(), Type: v.GetVolumeType()})
 		}
 		if token = resp.NextPageToken; internal.Deref(token) == "" {
 			return volumes, nil
@@ -76,7 +77,7 @@ func GetSnapshots(s internal.Session) ([]Snapshot, error) {
 			return nil, err
 		}
 		for _, sn := range resp.GetSnapshots() {
-			created, _ := time.Parse(time.RFC3339, sn.GetCreationDate())
+			created := internal.ParseDate(sn.GetCreationDate())
 			snapshots = append(snapshots, Snapshot{ID: sn.GetSnapshotId(), VolumeID: sn.GetVolumeId(), State: sn.GetState(), Created: created})
 		}
 		if token = resp.NextPageToken; internal.Deref(token) == "" {

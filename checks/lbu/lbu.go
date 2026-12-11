@@ -13,5 +13,6 @@ func RunChecks(wg *sync.WaitGroup, s internal.Session, c *commons.Config, queue 
 
 	internal.RunCategory("LBU", c, queue,
 		internal.Entry{ID: HTTPSOnlyID, Run: checkIfHTTPSOnly(lbs)},
+		internal.Entry{ID: AccessLogsID, Run: checkIfAccessLogsEnabled(lbs)},
 	)
 }

@@ -13,9 +13,10 @@ type Listener struct {
 
 // LoadBalancer is an LBU reduced to what the checks need.
 type LoadBalancer struct {
-	Name      string
-	Type      string // "internet-facing" or "internal"
-	Listeners []Listener
+	Name       string
+	Type       string // "internet-facing" or "internal"
+	Listeners  []Listener
+	AccessLogs bool
 }
 
 // GetLoadBalancers lists the load balancers (LBU) of the account.
@@ -30,6 +31,8 @@ func GetLoadBalancers(s internal.Session) ([]LoadBalancer, error) {
 	var lbs []LoadBalancer
 	for _, l := range resp.GetLoadBalancers() {
 		lb := LoadBalancer{Name: l.GetLoadBalancerName(), Type: l.GetLoadBalancerType()}
+		accessLog := l.GetAccessLog()
+		lb.AccessLogs = accessLog.GetIsEnabled()
 		for _, li := range l.GetListeners() {
 			lb.Listeners = append(lb.Listeners, Listener{Port: li.GetLoadBalancerPort(), Protocol: li.GetLoadBalancerProtocol()})
 		}

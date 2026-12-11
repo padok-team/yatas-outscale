@@ -10,7 +10,8 @@ const pageSize = int32(1000)
 
 // Net is an Outscale Net (the VPC equivalent).
 type Net struct {
-	ID string
+	ID      string
+	IPRange string
 }
 
 // Subnet is a Net's subnet, placed in one Subregion (the AZ equivalent).
@@ -48,7 +49,7 @@ func GetNets(s internal.Session) ([]Net, error) {
 			return nil, err
 		}
 		for _, n := range resp.GetNets() {
-			nets = append(nets, Net{ID: n.GetNetId()})
+			nets = append(nets, Net{ID: n.GetNetId(), IPRange: n.GetIpRange()})
 		}
 		if token = resp.NextPageToken; internal.Deref(token) == "" {
 			return nets, nil
