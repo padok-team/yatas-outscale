@@ -8,7 +8,7 @@ Yet Another Testing &amp; Auditing Solution
 
 `yatas-outscale` is a [YATAS](https://github.com/padok-team/yatas) plugin that audits **3DS Outscale accounts**, the same way [yatas-aws](https://github.com/padok-team/yatas-aws) audits AWS accounts and [yatas-azure](https://github.com/padok-team/yatas-azure) audits Azure subscriptions.
 
-> **Status: draft.** The plugin loads, authenticates and runs one check (`OUTSCALE_BSU_001`). Not yet run against a real account.
+> **Status: draft.** Nine checks are implemented and unit-tested (see [Checks](#checks)). All HDS checks have been run against a real account, but `OUTSCALE_LBU_001` found no load balancer to evaluate there, so it is only validated by unit tests.
 
 Checks tagged `HDS` (Hébergeur de Données de Santé, the French health-data-hosting certification) run alone with `yatas --hds`.
 
