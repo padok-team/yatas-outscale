@@ -5,7 +5,7 @@ go 1.26.0
 require (
 	github.com/hashicorp/go-hclog v1.6.3
 	github.com/hashicorp/go-plugin v1.8.0
-	github.com/outscale/osc-sdk-go/v2 v2.36.0
+	github.com/outscale/osc-sdk-go/v3 v3.0.0
 	github.com/padok-team/yatas v1.6.1
 )
 
